@@ -1,0 +1,165 @@
+:root{
+  --pink-1:#ffd6e8;
+  --pink-2:#ffb3d9;
+  --pink-3:#ff8fbf;
+  --accent:#ff2f92;
+}
+
+/* layout */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:linear-gradient(180deg,var(--pink-1),#fff);
+  font-family: 'Poppins', Arial, sans-serif;
+  padding:30px;
+}
+
+/* title */
+.title{
+  color:var(--accent);
+  margin:0 0 18px 0;
+  font-size:22px;
+  text-align:center;
+}
+
+/* wadah 3D */
+.scene{
+  perspective:900px; /* utk efek flip */
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:16px;
+}
+
+/* amplop (persegi panjang) */
+.envelope{
+  width:320px;
+  max-width:90vw;
+  height:180px;
+  position:relative;
+  cursor:pointer;
+  transform-style:preserve-3d;
+}
+
+/* flap (penutup) - akan di-flip */
+.flap{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:60px;
+  background:var(--pink-3);
+  border-top-left-radius:8px;
+  border-top-right-radius:8px;
+  transform-origin: top center;
+  transition: transform 700ms cubic-bezier(.2,.9,.25,1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.06);
+  z-index:4;
+}
+
+/* badan amplop */
+.body{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  height:150px;
+  background:var(--pink-2);
+  border-radius:8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1;
+  overflow:visible;
+}
+
+/* seal: love di tengah */
+.seal{
+  width:86px;
+  height:86px;
+  background:white;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 6px 14px rgba(0,0,0,0.08);
+  transform-origin:center;
+  transition: transform 600ms cubic-bezier(.2,.9,.25,1), opacity 400ms;
+  z-index:3;
+}
+
+/* bentuk hati (CSS) */
+.heart{
+  width:36px;
+  height:36px;
+  position:relative;
+  transform:translateY(0) scale(1);
+  transition: transform 600ms cubic-bezier(.2,.9,.25,1);
+}
+.heart::before,
+.heart::after{
+  content:"";
+  position:absolute;
+  width:36px;
+  height:36px;
+  background:var(--accent);
+  border-radius:50%;
+  top:0;
+  left:0;
+}
+.heart::before{ transform: translateX(-10px); }
+.heart::after{ transform: translateX(10px); }
+.heart{ 
+  transform: rotate(-45deg);
+  border-radius: 6px 6px 0 0;
+}
+
+/* pesan (hidden awalnya) */
+.message{
+  width:320px;
+  max-width:90vw;
+  background:white;
+  padding:18px 20px;
+  border-radius:12px;
+  text-align:center;
+  color:var(--accent);
+  box-shadow:0 8px 24px rgba(0,0,0,0.08);
+  animation:fadeUp .5s ease both;
+  transform-origin:top center;
+}
+.hidden{ display:none; }
+
+/* ketika amplop terbuka -> add class .open di envelope */
+.envelope.open .flap{
+  transform: rotateX(-180deg) translateY(-6px);
+}
+.envelope.open .seal{
+  transform: translateY(-70px) scale(1.15);
+  opacity:1;
+}
+.envelope.open .heart{
+  transform: translateY(-90px) scale(1.35) rotate(-45deg);
+  transition: transform 900ms cubic-bezier(.17,.9,.3,1);
+}
+
+/* sedikit hit yang muncul saat membuka */
+.envelope.open .body{ box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+
+/* animasi muncul pesan */
+@keyframes fadeUp {
+  from{opacity:0; transform:translateY(8px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+/* responsive kecil */
+@media (max-width:420px){
+  .envelope{ width:88vw; height:160px;}
+  .message{ width:88vw;}
+  .seal{ width:72px; height:72px;}
+}
